@@ -51,7 +51,7 @@ def execute_task(task: dict) -> str:
     base_branch = project.get("default_branch", "main")
     verify_cmd = project.get("verify_cmd", "")
     agent_cli = cfg.get("agent_cli", "goose")
-    branch_name = f"helm-eng/task-{task['id']}"
+    branch_name = f"eng/task-{task['id']}"
 
     # 1. Isolate work on a clean branch (never touch main directly)
     run_cmd(["git", "checkout", base_branch], cwd=repo_path)
@@ -59,7 +59,7 @@ def execute_task(task: dict) -> str:
 
     # 2. Build step: ask coding agent to implement fix & update the project's test checks
     build_prompt = (
-        f"You are Helm ENG running locally on {repo_path.name}. "
+        f"You are eng running locally on {repo_path.name}. "
         f"Implement the following task cleanly without pushing to remote:\n\n{task['prompt']}\n\n"
         "If UI or user flows are affected, verify with Playwright."
     )
@@ -82,7 +82,7 @@ def execute_task(task: dict) -> str:
     # 4. Stage & commit changes locally on the feature branch
     run_cmd(["git", "add", "-A"], cwd=repo_path)
     run_cmd(
-        ["git", "commit", "-m", f"Helm ENG #{task['id']}: {task['subject'][:60]}"],
+        ["git", "commit", "-m", f"eng #{task['id']}: {task['subject'][:60]}"],
         cwd=repo_path,
     )
     _, diff_stat = run_cmd(

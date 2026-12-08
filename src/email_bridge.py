@@ -85,7 +85,7 @@ def send_completed_reports() -> int:
         if row["source_msg_id"]:
             reply["In-Reply-To"] = row["source_msg_id"]
         reply.set_content(
-            f"Helm ENG finished task #{row['id']} on project '{row['project_key']}'.\n\n"
+            f"eng finished task #{row['id']} on project '{row['project_key']}'.\n\n"
             f"{row['summary']}\n\n"
             "Review locally and merge when ready."
         )

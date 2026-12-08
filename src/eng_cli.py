@@ -1,4 +1,4 @@
-"""Helm ENG command line: queue a task, list the queue, or use the email bridge.
+"""eng command line: queue a task, list the queue, or use the email bridge.
 
 Usage:
   python3 eng_cli.py add <project_key> "<subject>" "<what to build or fix>"

@@ -124,19 +124,19 @@ fi
 # 2. Package standalone macOS .app bundle
 if command -v pyinstaller >/dev/null 2>&1; then
   pyinstaller --noconfirm --windowed \
-    --name "Helm ENG" \
+    --name "eng" \
     --icon "build/helm_eng.icns" \
-    --osx-bundle-identifier "com.helm.eng" \
+    --osx-bundle-identifier "com.werkbank.eng" \
     src/eng_app.py
 elif python3 -c "import PyInstaller" >/dev/null 2>&1; then
   python3 -m PyInstaller --noconfirm --windowed \
-    --name "Helm ENG" \
+    --name "eng" \
     --icon "build/helm_eng.icns" \
-    --osx-bundle-identifier "com.helm.eng" \
+    --osx-bundle-identifier "com.werkbank.eng" \
     src/eng_app.py
 else
   # Fallback: build a native macOS .app bundle using system/Homebrew Python3
-  APP_DIR="dist/Helm ENG.app"
+  APP_DIR="dist/eng.app"
   rm -rf "$APP_DIR"
   mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources/app"
 
@@ -149,19 +149,19 @@ else
 <plist version="1.0">
 <dict>
   <key>CFBundleName</key>
-  <string>Helm ENG</string>
+  <string>eng</string>
   <key>CFBundleDisplayName</key>
-  <string>Helm ENG</string>
+  <string>eng</string>
   <key>CFBundleIdentifier</key>
-  <string>com.helm.eng</string>
+  <string>com.werkbank.eng</string>
   <key>CFBundleVersion</key>
-  <string>1.0.0</string>
+  <string>1.0.1</string>
   <key>CFBundleShortVersionString</key>
-  <string>1.0.0</string>
+  <string>1.0.1</string>
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleExecutable</key>
-  <string>HelmENG</string>
+  <string>eng</string>
   <key>CFBundleIconFile</key>
   <string>helm_eng</string>
   <key>NSHighResolutionCapable</key>
@@ -170,7 +170,7 @@ else
 </plist>
 PLIST
 
-  cat > "$APP_DIR/Contents/MacOS/HelmENG" <<'LAUNCHER'
+  cat > "$APP_DIR/Contents/MacOS/eng" <<'LAUNCHER'
 #!/usr/bin/env bash
 set -euo pipefail
 RESOURCES_DIR="$(cd "$(dirname "$0")/../Resources" && pwd)"
@@ -179,7 +179,7 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
 PYTHON_BIN="$(command -v python3 || echo /usr/bin/python3)"
 exec "$PYTHON_BIN" "$APP_SRC/eng_app.py"
 LAUNCHER
-  chmod +x "$APP_DIR/Contents/MacOS/HelmENG"
+  chmod +x "$APP_DIR/Contents/MacOS/eng"
 fi
 
-echo "Built standalone app at: $SCRIPT_DIR/dist/Helm ENG.app"
+echo "Built standalone app at: $SCRIPT_DIR/dist/eng.app"

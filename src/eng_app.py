@@ -12,14 +12,14 @@ from eng_runner import process_once
 class HelmEngApp:
     def __init__(self, root: tk.Tk):
         self.root = root
-        self.root.title("Helm ENG — Local Coding & Verification")
+        self.root.title("eng — Local Coding & Verification")
         self.root.geometry("680x440")
         self.root.configure(bg="#0B132B")
         self._run_lock = threading.Lock()
 
         header = tk.Label(
             root,
-            text="HELM ENG  |  Local Coding + Test Runner",
+            text="eng  |  Local Coding + Test Runner",
             fg="#D4AF37",
             bg="#0B132B",
             font=("Helvetica", 14, "bold"),
@@ -55,7 +55,7 @@ class HelmEngApp:
         ).pack(side=tk.LEFT, padx=6)
 
         init_db()
-        self.log("Helm ENG initialized. Connected to local SQLite queue (~/.helm/tasks.db).")
+        self.log("eng initialized. Connected to local SQLite queue (~/.helm/tasks.db).")
         try:
             cfg = load_config()
             self.log(
