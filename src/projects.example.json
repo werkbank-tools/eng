@@ -1,0 +1,16 @@
+{
+  "owner_email": "you@example.com",
+  "agent_cli": "goose",
+  "projects": {
+    "my-site": {
+      "path": "~/code/my-site",
+      "default_branch": "main",
+      "verify_cmd": "npx playwright test --project=chromium"
+    },
+    "my-api": {
+      "path": "~/code/my-api",
+      "default_branch": "main",
+      "verify_cmd": "pytest -q"
+    }
+  }
+}
